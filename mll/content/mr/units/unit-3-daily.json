@@ -1,0 +1,183 @@
+{
+  "unitId": "mr-u3-daily",
+  "languageId": "mr",
+  "title": "Unit 3: Family, Food & Simple Sentences",
+  "isScriptUnit": false,
+  "needsReview": true,
+  "lessons": [
+    {
+      "id": "mr-u3-l1",
+      "title": "Lesson 1: Family & Friends",
+      "description": "आई (maa), बाबा (papa), भाऊ (bhai), बहीण (behen), मित्र (dost)",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u3-l1-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Maa aur Papa ko Marathi mein kya kehte hain",
+          "targetText": "आई • बाबा",
+          "ttsText": "आई, बाबा",
+          "transliteration": "Āī • Bābā",
+          "meaning": "Maa (Mother) • Papa (Father)",
+          "cognateTip": "'बाबा' aasaan hai; Maa ke liye Marathi ka sabse pyara shabd 'आई' (āī) hai."
+        },
+        {
+          "id": "mr-u3-l1-e2",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Bhai, Behen aur Dost",
+          "targetText": "भाऊ • बहीण • मित्र",
+          "ttsText": "भाऊ, बहीण, मित्र",
+          "transliteration": "Bhāū • Bahīṇ • Mitra",
+          "meaning": "Bhai • Behen • Dost",
+          "cognateTip": "Hindi 'बहन' -> Marathi 'बहीण' (ण ke saath!), aur 'मित्र' dono mein same hai!"
+        },
+        {
+          "id": "mr-u3-l1-e3",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "'आई' ka matlab kya hota hai?",
+          "displayTarget": "आई",
+          "audioText": "आई",
+          "options": ["Mother (Maa)", "Sister (Behen)", "Friend (Dost)", "Brother (Bhai)"],
+          "answer": "Mother (Maa)",
+          "hint": "Marathi mein Maa ko 'आई' (āī) kehte hain."
+        },
+        {
+          "id": "mr-u3-l1-e4",
+          "type": "build",
+          "prompt": "Vaakya banao: 'Woh mera dost hai' (तो माझा मित्र आहे)",
+          "meaning": "Woh mera dost hai",
+          "tiles": ["आहे", "माझा", "तो", "मित्र"],
+          "answerTiles": ["तो", "माझा", "मित्र", "आहे"],
+          "joinWith": " ",
+          "ttsText": "तो माझा मित्र आहे"
+        },
+        {
+          "id": "mr-u3-l1-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se bolo:",
+          "targetText": "तो माझा मित्र आहे.",
+          "ttsText": "तो माझा मित्र आहे.",
+          "transliteration": "To mājhā mitra āhe.",
+          "meaning": "Woh mera dost hai."
+        }
+      ]
+    },
+    {
+      "id": "mr-u3-l2",
+      "title": "Lesson 2: Food, Water & Chai",
+      "description": "Khane-peene ke shabd aur 'Mujhe paani chahiye' bolna",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u3-l2-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Chai, Doodh aur Khana",
+          "targetText": "चहा • दूध • जेवण",
+          "ttsText": "चहा, दूध, जेवण",
+          "transliteration": "Chahā • Dūdh • Jevaṇ",
+          "meaning": "Chai • Doodh • Khana (Meal)",
+          "cognateTip": "'दूध' bilkul same hai; 'चाय' -> 'चहा' (chahā), aur khana/bhojan -> 'जेवण' (ण ke saath)."
+        },
+        {
+          "id": "mr-u3-l2-e2",
+          "type": "listen_see",
+          "prompt": "Kuch maangne ka sabse useful sentence:",
+          "targetText": "मला पाणी हवं आहे.",
+          "ttsText": "मला पाणी हवं आहे.",
+          "transliteration": "Malā pāṇī hava āhe.",
+          "meaning": "Mujhe paani chahiye.",
+          "cognateTip": "Hindi 'मुझे' -> Marathi 'मला' (malā), aur 'चाहिए' -> 'हवं आहे' (hava āhe)."
+        },
+        {
+          "id": "mr-u3-l2-e3",
+          "type": "recall",
+          "mode": "type",
+          "prompt": "'चहा' ko English mein kya kehte hain? (1 word type karo):",
+          "displayTarget": "चहा",
+          "audioText": "चहा",
+          "answer": "tea",
+          "acceptedAnswers": ["tea", "chai"],
+          "hint": "'चहा' (chahā) ka matlab Tea / Chai hota hai."
+        },
+        {
+          "id": "mr-u3-l2-e4",
+          "type": "build",
+          "prompt": "Vaakya banao: 'Mujhe chai chahiye'",
+          "meaning": "Mujhe chai chahiye",
+          "tiles": ["आहे", "चहा", "मला", "हवा"],
+          "answerTiles": ["मला", "चहा", "हवा", "आहे"],
+          "joinWith": " ",
+          "ttsText": "मला चहा हवा आहे",
+          "hint": "'चहा' masculine word hai isliye 'हवा आहे', jabki 'पाणी' neuter hai isliye 'हवं आहे'!"
+        },
+        {
+          "id": "mr-u3-l2-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se maango:",
+          "targetText": "मला पाणी हवं आहे.",
+          "ttsText": "मला पाणी हवं आहे.",
+          "transliteration": "Malā pāṇī hava āhe.",
+          "meaning": "Mujhe paani chahiye."
+        }
+      ]
+    },
+    {
+      "id": "mr-u3-l3",
+      "title": "Lesson 3: Action Words & Learning Goal",
+      "description": "Roz ke verbs (ये, जा, खा, पी) aur 'Mujhe Marathi seekhni hai'",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u3-l3-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: 4 sabse zaroori action words",
+          "targetText": "ये • जा • खा • पी",
+          "ttsText": "ये, जा, खा, पी",
+          "transliteration": "Ye (aao) • Jā (jaao) • Khā (khao) • Pī (piyo)",
+          "meaning": "Come • Go • Eat • Drink",
+          "cognateTip": "'जा', 'खा', 'पी' Hindi jaise hi hain! Sirf 'आ' ki jagah Marathi mein 'ये' (ye) bolte hain."
+        },
+        {
+          "id": "mr-u3-l3-e2",
+          "type": "listen_see",
+          "prompt": "Apna learning goal Marathi mein bolna seekho:",
+          "targetText": "मला मराठी शिकायचं आहे.",
+          "ttsText": "मला मराठी शिकायचं आहे.",
+          "transliteration": "Malā Marāṭhī śikāyacha āhe.",
+          "meaning": "Mujhe Marathi seekhni hai.",
+          "cognateTip": "'सीखना' -> 'शिकायचं' (śikāyacha)!"
+        },
+        {
+          "id": "mr-u3-l3-e3",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "'Come / Aao' ke liye Marathi shabd kaunsa hai?",
+          "audioText": "ये",
+          "options": ["ये", "जा", "खा", "पी"],
+          "answer": "ये",
+          "hint": "Hindi mein 'आ/आओ' hota hai, Marathi mein 'ये' (ye) hota hai!"
+        },
+        {
+          "id": "mr-u3-l3-e4",
+          "type": "build",
+          "prompt": "Vaakya banao: 'Mujhe Marathi seekhni hai'",
+          "meaning": "Mujhe Marathi seekhni hai",
+          "tiles": ["आहे", "मराठी", "शिकायचं", "मला"],
+          "answerTiles": ["मला", "मराठी", "शिकायचं", "आहे"],
+          "joinWith": " ",
+          "ttsText": "मला मराठी शिकायचं आहे"
+        },
+        {
+          "id": "mr-u3-l3-e5",
+          "type": "speak",
+          "prompt": "Dil se suno aur zor se bolo:",
+          "targetText": "मला मराठी शिकायचं आहे.",
+          "ttsText": "मला मराठी शिकायचं आहे.",
+          "transliteration": "Malā Marāṭhī śikāyacha āhe.",
+          "meaning": "Mujhe Marathi seekhni hai."
+        }
+      ]
+    }
+  ]
+}

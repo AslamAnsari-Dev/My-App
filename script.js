@@ -341,3 +341,28 @@ document.getElementById('c-reset').addEventListener('click', () => {
   out.hidden = true;
   out.innerHTML = '';
 });
+
+// ---------- MLL Overlay ----------
+const mllOverlay = document.getElementById('mll-overlay');
+const mllFrame = document.getElementById('mll-frame');
+const mllOpenBtn = document.getElementById('mll-open');
+const mllCloseBtn = document.getElementById('mll-close');
+
+function openMll() {
+  if (!mllFrame.getAttribute('src')) {
+    mllFrame.setAttribute('src', mllFrame.dataset.src);
+  }
+  mllOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMll() {
+  mllOverlay.hidden = true;
+  document.body.style.overflow = '';
+}
+
+mllOpenBtn.addEventListener('click', openMll);
+mllCloseBtn.addEventListener('click', closeMll);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !mllOverlay.hidden) closeMll();
+});

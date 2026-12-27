@@ -1,0 +1,11 @@
+{
+  "id": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "script": "Latin",
+  "rtl": false,
+  "ttsLang": "fr-FR",
+  "hasScriptUnit": false,
+  "sampleDirectionTest": "Bonjour ! Apprenons le français.",
+  "units": []
+}

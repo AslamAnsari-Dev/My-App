@@ -1,0 +1,184 @@
+{
+  "unitId": "mr-u2-basics",
+  "languageId": "mr",
+  "title": "Unit 2: Greetings, Pronouns & Numbers",
+  "isScriptUnit": false,
+  "needsReview": true,
+  "lessons": [
+    {
+      "id": "mr-u2-l1",
+      "title": "Lesson 1: Greetings & Courtesy",
+      "description": "Haal-chaal poochna, shukriya kehna aur maafi maangna",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u2-l1-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Kisi se haal-chaal poochne ke liye (respect se)",
+          "targetText": "कसे आहात?",
+          "ttsText": "कसे आहात?",
+          "transliteration": "Kase āhāt?",
+          "meaning": "Kaise hain aap?",
+          "cognateTip": "Hindi 'कैसे' -> Marathi 'कसे' (kase). Aakhir mein 'आहात' (hain)."
+        },
+        {
+          "id": "mr-u2-l1-e2",
+          "type": "listen_see",
+          "prompt": "Jawab dene ke liye suno:",
+          "targetText": "मी ठीक आहे.",
+          "ttsText": "मी ठीक आहे.",
+          "transliteration": "Mī ṭhīk āhe.",
+          "meaning": "Main theek hoon.",
+          "cognateTip": "'ठीक' bilkul Hindi jaisa hai! Sirf 'मैं' ki jagah 'मी' aur 'हूँ' ki jagah 'आहे' bolte hain."
+        },
+        {
+          "id": "mr-u2-l1-e3",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "'Shukriya / Thank you' ko Marathi mein kya kehte hain?",
+          "audioText": "धन्यवाद",
+          "options": ["धन्यवाद", "माफ करा", "कसे आहात", "आहे"],
+          "answer": "धन्यवाद",
+          "hint": "Hindi aur Marathi dono mein formal Thank you 'धन्यवाद' (Dhanyavād) hota hai.",
+          "cognateTip": "Hindi aur Marathi mein 'धन्यवाद' bilkul same hai!"
+        },
+        {
+          "id": "mr-u2-l1-e4",
+          "type": "build",
+          "prompt": "Words ko sahi order mein jodkar banao: 'Main theek hoon'",
+          "meaning": "Main theek hoon",
+          "tiles": ["आहे", "मी", "ठीक", "कसे"],
+          "answerTiles": ["मी", "ठीक", "आहे"],
+          "joinWith": " ",
+          "ttsText": "मी ठीक आहे"
+        },
+        {
+          "id": "mr-u2-l1-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se bolo (Excuse me / Sorry):",
+          "targetText": "माफ करा",
+          "ttsText": "माफ करा",
+          "transliteration": "Māph karā",
+          "meaning": "Maaf kijiye / Sorry",
+          "cognateTip": "Hindi 'माफ करो' -> Marathi mein respect ke saath 'माफ करा'!"
+        }
+      ]
+    },
+    {
+      "id": "mr-u2-l2",
+      "title": "Lesson 2: Pronouns & Apna Naam Batana",
+      "description": "मी (main), तू (tu), तुम्ही (aap), हो (haan), नाही (nahi)",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u2-l2-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: 'Mera naam Aslam hai'",
+          "targetText": "माझं नाव असलम आहे.",
+          "ttsText": "माझं नाव असलम आहे.",
+          "transliteration": "Mājha nāva Aslam āhe.",
+          "meaning": "Mera naam Aslam hai.",
+          "cognateTip": "Hindi 'मेरा नाम' -> Marathi 'माझं नाव' (mājha nāva)."
+        },
+        {
+          "id": "mr-u2-l2-e2",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: 'Haan' aur 'Nahi'",
+          "targetText": "हो • नाही",
+          "ttsText": "हो, नाही",
+          "transliteration": "Ho • Nāhī",
+          "meaning": "Haan (Yes) • Nahi (No)",
+          "cognateTip": "Hindi 'नहीं' aur Marathi 'नाही' lagbhag ek jaise hain; 'हाँ' ki jagah 'हो' bolte hain."
+        },
+        {
+          "id": "mr-u2-l2-e3",
+          "type": "recall",
+          "mode": "type",
+          "prompt": "'हो' ka matlab English mein kya hota hai? (1 word type karo):",
+          "displayTarget": "हो",
+          "audioText": "हो",
+          "answer": "yes",
+          "acceptedAnswers": ["yes", "haan"],
+          "hint": "'हो' ka matlab Yes (Haan) hota hai."
+        },
+        {
+          "id": "mr-u2-l2-e4",
+          "type": "build",
+          "prompt": "Sahi order mein lagakar poochho: 'Aapka naam kya hai?'",
+          "meaning": "Aapka naam kya hai?",
+          "tiles": ["काय", "नाव", "तुमचं", "आहे"],
+          "answerTiles": ["तुमचं", "नाव", "काय", "आहे"],
+          "joinWith": " ",
+          "ttsText": "तुमचं नाव काय आहे?",
+          "cognateTip": "'क्या' -> 'काय' (kāy), 'तुम्हारा' -> 'तुमचं' (tumcha)."
+        },
+        {
+          "id": "mr-u2-l2-e5",
+          "type": "speak",
+          "prompt": "Suno aur apna naam lagakar zor se bolo:",
+          "targetText": "माझं नाव असलम आहे.",
+          "ttsText": "माझं नाव असलम आहे.",
+          "transliteration": "Mājha nāva Aslam āhe.",
+          "meaning": "Mera naam Aslam hai."
+        }
+      ]
+    },
+    {
+      "id": "mr-u2-l3",
+      "title": "Lesson 3: Numbers 1 to 10 (एक ते दहा)",
+      "description": "Marathi ginti 1 se 10 tak — Hindi se kaunse numbers alag hain",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u2-l3-e1",
+          "type": "listen_see",
+          "prompt": "Suno aur dekho: 1 se 5 tak Marathi ginti",
+          "targetText": "एक, दोन, तीन, चार, पाच",
+          "ttsText": "एक, दोन, तीन, चार, पाच",
+          "transliteration": "Ek, Don, Tīn, Chār, Pāch",
+          "meaning": "1, 2, 3, 4, 5",
+          "cognateTip": "1, 3, 4, 5 bilkul Hindi jaise hain! Sirf 2 alag hai: Hindi 'दो' -> Marathi 'दोन'."
+        },
+        {
+          "id": "mr-u2-l3-e2",
+          "type": "listen_see",
+          "prompt": "Suno aur dekho: 6 se 10 tak Marathi ginti",
+          "targetText": "सहा, सात, आठ, नऊ, दहा",
+          "ttsText": "सहा, सात, आठ, नऊ, दहा",
+          "transliteration": "Sahā, Sāt, Āṭh, Naū, Dahā",
+          "meaning": "6, 7, 8, 9, 10",
+          "cognateTip": "Hindi 'छह' -> Marathi 'सहा' (sahā), aur 'दस' -> 'दहा' (dahā)!"
+        },
+        {
+          "id": "mr-u2-l3-e3",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "Marathi mein number 6 ko kya kehte hain?",
+          "audioText": "सहा",
+          "options": ["दोन", "सहा", "दहा", "नऊ"],
+          "answer": "सहा",
+          "hint": "6 = सहा (sahā), 2 = दोन (don), 10 = दहा (dahā)."
+        },
+        {
+          "id": "mr-u2-l3-e4",
+          "type": "build",
+          "prompt": "2, 6, aur 10 ko sahi order mein lagao (2 -> 6 -> 10)",
+          "meaning": "2, 6, 10 in Marathi",
+          "tiles": ["दहा", "दोन", "सहा", "तीन"],
+          "answerTiles": ["दोन", "सहा", "दहा"],
+          "joinWith": " ",
+          "ttsText": "दोन, सहा, दहा"
+        },
+        {
+          "id": "mr-u2-l3-e5",
+          "type": "speak",
+          "prompt": "Suno aur 1 se 5 tak zor se gino:",
+          "targetText": "एक, दोन, तीन, चार, पाच",
+          "ttsText": "एक, दोन, तीन, चार, पाच",
+          "transliteration": "Ek, Don, Tīn, Chār, Pāch",
+          "meaning": "1, 2, 3, 4, 5"
+        }
+      ]
+    }
+  ]
+}

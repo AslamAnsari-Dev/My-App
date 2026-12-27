@@ -1,0 +1,186 @@
+{
+  "unitId": "mr-u1-alphabet",
+  "languageId": "mr",
+  "title": "Unit 1: Marathi Alphabet (Script)",
+  "isScriptUnit": true,
+  "needsReview": true,
+  "lessons": [
+    {
+      "id": "mr-u1-l1",
+      "title": "Lesson 1: Khas Marathi 'ळ' aur Swara",
+      "description": "Marathi ka sabse khas akshar ळ aur Devanagari vowels ka fark",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u1-l1-e1",
+          "type": "listen_see",
+          "prompt": "Pehle dekho aur suno: Marathi ka sabse khas akshar 'ळ'",
+          "targetText": "ळ",
+          "ttsText": "कमळ",
+          "ttsNote": "Audio example word 'कमळ' bol raha hai",
+          "transliteration": "ḷa (jeebh ko upar taalu se laga kar 'l' bolo)",
+          "meaning": "Yeh akshar Hindi mein nahi hota, par Marathi mein bahut common hai.",
+          "cognateTip": "Hindi mein 'कमल' (kamal) hota hai — Marathi mein aakhir ka 'ल' aksar 'ळ' ban jaata hai: 'कमळ'!"
+        },
+        {
+          "id": "mr-u1-l1-e2",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: 'फळ' (Phal / Fruit)",
+          "targetText": "फळ",
+          "ttsText": "फळ",
+          "transliteration": "phaḷ",
+          "meaning": "Fruit / Phal",
+          "cognateTip": "Hindi 'फल' -> Marathi 'फळ'. Dekha kitna aasaan pattern hai?"
+        },
+        {
+          "id": "mr-u1-l1-e3",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "Inmein se Marathi ka khas akshar kaunsa hai jo Hindi mein nahi hota?",
+          "displayTarget": "kamal -> कम__",
+          "audioText": "कमळ",
+          "options": ["ल", "ळ", "र", "ण"],
+          "answer": "ळ",
+          "hint": "Marathi mein 'कमळ' aur 'फळ' mein 'ळ' aata hai."
+        },
+        {
+          "id": "mr-u1-l1-e4",
+          "type": "build",
+          "prompt": "Aksharon ko sahi order mein tap karke 'कमळ' (Lotus) banao",
+          "meaning": "Lotus (Kamal)",
+          "tiles": ["म", "ळ", "क", "ल"],
+          "answerTiles": ["क", "म", "ळ"],
+          "joinWith": "",
+          "ttsText": "कमळ",
+          "cognateTip": "Hindi 'कमल' vs Marathi 'कमळ'"
+        },
+        {
+          "id": "mr-u1-l1-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se 2 baar bolo (jeebh upar mod kar 'ळ' nikalo):",
+          "targetText": "फळ",
+          "ttsText": "फळ",
+          "transliteration": "phaḷ",
+          "meaning": "Fruit (Phal)"
+        }
+      ]
+    },
+    {
+      "id": "mr-u1-l2",
+      "title": "Lesson 2: 'ण', 'ॲ/ऑ' aur Sound ka Fark",
+      "description": "Marathi mein 'ण' ka use aur English words ke liye 'ॲ' / 'ऑ'",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u1-l2-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Marathi mein 'ण' (retroflex N)",
+          "targetText": "पाणी",
+          "ttsText": "पाणी",
+          "transliteration": "pāṇī",
+          "meaning": "Water / Paani",
+          "cognateTip": "Hindi 'पानी' (न) -> Marathi 'पाणी' (ण). Marathi mein 'न' ki jagah aksar 'ण' use hota hai!"
+        },
+        {
+          "id": "mr-u1-l2-e2",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: 'ॲ' aur 'ऑ' (English sounds ke liye)",
+          "targetText": "बॅट • बॉल",
+          "ttsText": "बॅट बॉल",
+          "transliteration": "bat • ball",
+          "meaning": "Marathi script mein chandra-bindi ke bina ardh-chandra (ॅ) laga kar English sounds likhe jaate hain."
+        },
+        {
+          "id": "mr-u1-l2-e3",
+          "type": "recall",
+          "mode": "type",
+          "prompt": "'पाणी' ko English letters (Hinglish) mein kaise padhoge? Type karo:",
+          "displayTarget": "पाणी",
+          "audioText": "पाणी",
+          "answer": "paani",
+          "acceptedAnswers": ["paani", "pani"],
+          "hint": "'पाणी' ka matlab water hota hai aur yeh 'paani' (ण ke saath) bola jaata hai.",
+          "cognateTip": "Hindi 'पानी' aur Marathi 'पाणी' ka matlab ek hi hai!"
+        },
+        {
+          "id": "mr-u1-l2-e4",
+          "type": "build",
+          "prompt": "Akshar jodkar Marathi shabd 'पाणी' (Water) banao",
+          "meaning": "Water (Paani)",
+          "tiles": ["णी", "पा", "नी", "मा"],
+          "answerTiles": ["पा", "णी"],
+          "joinWith": "",
+          "ttsText": "पाणी"
+        },
+        {
+          "id": "mr-u1-l2-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se bolo:",
+          "targetText": "पाणी",
+          "ttsText": "पाणी",
+          "transliteration": "pāṇī",
+          "meaning": "Water"
+        }
+      ]
+    },
+    {
+      "id": "mr-u1-l3",
+      "title": "Lesson 3: Pehle Marathi Shabd & Greeting",
+      "description": "Script jodkar pehle daily words aur greeting padhna",
+      "needsReview": true,
+      "exercises": [
+        {
+          "id": "mr-u1-l3-e1",
+          "type": "listen_see",
+          "prompt": "Dekho aur suno: Marathi ka sabse common greeting",
+          "targetText": "नमस्कार",
+          "ttsText": "नमस्कार",
+          "transliteration": "Namaskār",
+          "meaning": "Hello / Namaste",
+          "cognateTip": "Hindi aur Marathi dono mein 'नमस्कार' bilkul same likha aur bola jaata hai!"
+        },
+        {
+          "id": "mr-u1-l3-e2",
+          "type": "recall",
+          "mode": "choose",
+          "prompt": "Audio suno aur sahi Marathi shabd chuno:",
+          "audioText": "घर",
+          "options": ["घर", "फळ", "पाणी", "कमळ"],
+          "answer": "घर",
+          "hint": "Audio mein 'घर' (ghar / house) bola gaya hai.",
+          "cognateTip": "Hindi aur Marathi mein 'घर' bilkul same hai!"
+        },
+        {
+          "id": "mr-u1-l3-e3",
+          "type": "build",
+          "prompt": "Aksharon ko jodkar 'नमस्कार' banao",
+          "meaning": "Hello / Namaskar",
+          "tiles": ["स्का", "न", "र", "म", "का"],
+          "answerTiles": ["न", "म", "स्का", "र"],
+          "joinWith": "",
+          "ttsText": "नमस्कार"
+        },
+        {
+          "id": "mr-u1-l3-e4",
+          "type": "recall",
+          "mode": "type",
+          "prompt": "'फळ' ko English mein kya kehte hain? (1 word type karo):",
+          "displayTarget": "फळ",
+          "audioText": "फळ",
+          "answer": "fruit",
+          "acceptedAnswers": ["fruit", "fruits", "phal"],
+          "hint": "'फळ' ka matlab Fruit (फल) hota hai."
+        },
+        {
+          "id": "mr-u1-l3-e5",
+          "type": "speak",
+          "prompt": "Suno aur zor se repeat karo:",
+          "targetText": "नमस्कार",
+          "ttsText": "नमस्कार",
+          "transliteration": "Namaskār",
+          "meaning": "Hello / Namaskar"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<button id="mll-open" type="button" aria-label="Open My Learning Language (MLL)" title="MLL — My Learning Language">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m5 8 6 6"></path>
+    <path d="m4 14 6-6 2-3"></path>
+    <path d="M2 5h12"></path>
+    <path d="M7 2h1"></path>
+    <path d="m22 22-5-10-5 10"></path>
+    <path d="M14 18h6"></path>
+  </svg>
+</button>
 <div id="hadith">
   <p id="hadith-text"></p>
   <p id="hadith-ref"></p>
@@ -885,6 +895,13 @@
     <div id="fg-menu"></div>
     <ul id="fg-list" hidden></ul>
   </div>
+</div>
+<div id="mll-overlay" hidden>
+  <div id="mll-bar">
+    <button id="mll-close" type="button" aria-label="Back to My App">← My App</button>
+    <span id="mll-bar-title">My Learning Language</span>
+  </div>
+  <iframe id="mll-frame" data-src="mll/index.html" title="My Learning Language (MLL)"></iframe>
 </div>
   <script src="hadith.js"></script>
   <script src="script.js"></script>  

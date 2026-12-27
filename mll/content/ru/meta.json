@@ -1,0 +1,11 @@
+{
+  "id": "ru",
+  "name": "Russian",
+  "nativeName": "Русский",
+  "script": "Cyrillic",
+  "rtl": false,
+  "ttsLang": "ru-RU",
+  "hasScriptUnit": true,
+  "sampleDirectionTest": "Привет! Давайте учить русский язык.",
+  "units": []
+}
