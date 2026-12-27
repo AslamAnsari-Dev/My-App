@@ -1,10 +1,12 @@
-const CACHE = 'my-application-v9';
+const CACHE = 'my-application-v10';
 const FILES = [
     './',
     './index.html',
     './style.css?v=9',
     './script.js?v=9',
     './manifest.json',
+    './icon-192.png',
+    './icon-512.png',
     './hadith.js?v=9',
     './mll/index.html',
     './mll/manifest.webmanifest',
