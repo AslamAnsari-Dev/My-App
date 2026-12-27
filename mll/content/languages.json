@@ -1,0 +1,71 @@
+{
+  "appName": "My Learning Language",
+  "shortName": "M L L",
+  "version": 1,
+  "masteryPassMark": 80,
+  "languages": [
+    {
+      "id": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "rtl": false,
+      "order": 1,
+      "folder": "content/mr",
+      "tagline": "Hindi se milti-julti — pehla target: fluency!"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "rtl": true,
+      "order": 2,
+      "folder": "content/ar",
+      "tagline": "Quran track + Speaking track (MSA), shared alphabet base"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "rtl": false,
+      "order": 3,
+      "folder": "content/es",
+      "tagline": "Clear pronunciation, global speaking practice"
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "rtl": false,
+      "order": 4,
+      "folder": "content/fr",
+      "tagline": "Listening aur conversation focus"
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "rtl": false,
+      "order": 5,
+      "folder": "content/de",
+      "tagline": "Structured grammar aur everyday speaking"
+    },
+    {
+      "id": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "rtl": false,
+      "order": 6,
+      "folder": "content/ru",
+      "tagline": "Cyrillic script unit ke baad vocab aur sentences"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "rtl": false,
+      "order": 7,
+      "folder": "content/ja",
+      "tagline": "Hiragana/Katakana script units ke baad daily Japanese"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "script": "Latin",
+  "rtl": false,
+  "ttsLang": "es-ES",
+  "hasScriptUnit": false,
+  "sampleDirectionTest": "¡Hola! Vamos a aprender español.",
+  "units": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ar",
+  "name": "Arabic",
+  "nativeName": "العربية",
+  "script": "Arabic",
+  "rtl": true,
+  "ttsLang": "ar-SA",
+  "hasScriptUnit": true,
+  "tracks": [
+    {
+      "id": "quran",
+      "name": "Quran Track",
+      "description": "Frequent Quranic words aur basic grammar (verified sources only)"
+    },
+    {
+      "id": "speaking",
+      "name": "Speaking Track (MSA)",
+      "description": "Modern Standard Arabic everyday conversation"
+    }
+  ],
+  "notes": "Day-one RTL test: right-to-left alignment aur Arabic letters.",
+  "sampleDirectionTest": "السَّلَامُ عَلَيْكُمْ",
+  "units": []
+}

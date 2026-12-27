@@ -1,0 +1,11 @@
+{
+  "id": "de",
+  "name": "German",
+  "nativeName": "Deutsch",
+  "script": "Latin",
+  "rtl": false,
+  "ttsLang": "de-DE",
+  "hasScriptUnit": false,
+  "sampleDirectionTest": "Hallo! Lass uns Deutsch lernen.",
+  "units": []
+}

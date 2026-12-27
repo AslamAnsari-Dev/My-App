@@ -1,0 +1,11 @@
+{
+  "id": "ja",
+  "name": "Japanese",
+  "nativeName": "日本語",
+  "script": "Hiragana, Katakana, Kanji",
+  "rtl": false,
+  "ttsLang": "ja-JP",
+  "hasScriptUnit": true,
+  "sampleDirectionTest": "こんにちは！日本語を勉強しましょう。",
+  "units": []
+}

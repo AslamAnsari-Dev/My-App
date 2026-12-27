@@ -1,0 +1,37 @@
+{
+  "id": "mr",
+  "name": "Marathi",
+  "nativeName": "मराठी",
+  "script": "Devanagari (Balbodh)",
+  "rtl": false,
+  "ttsLang": "mr-IN",
+  "hasScriptUnit": true,
+  "notes": "Hindi aur Marathi dono Devanagari use karti hain, kuch letters aur sounds alag hain (jaise ळ, ण, च/ज pronunciation).",
+  "sampleDirectionTest": "नमस्कार! आपण मराठी शिकूया.",
+  "units": [
+    {
+      "id": "mr-u1-alphabet",
+      "title": "Unit 1: Marathi Alphabet (Script)",
+      "description": "Marathi ke khas akshar (ळ, ण, अॅ/ऑ), bolne ka antar, aur pehle shabd banana.",
+      "isScriptUnit": true,
+      "needsReview": true,
+      "file": "units/unit-1-alphabet.json"
+    },
+    {
+      "id": "mr-u2-basics",
+      "title": "Unit 2: Greetings, Pronouns & Numbers",
+      "description": "Rozana ke greetings, apna naam batana, aur 1 se 10 tak Marathi ginti.",
+      "isScriptUnit": false,
+      "needsReview": true,
+      "file": "units/unit-2-basics.json"
+    },
+    {
+      "id": "mr-u3-daily",
+      "title": "Unit 3: Family, Food & Simple Sentences",
+      "description": "Parivaar ke shabd, khana-peena, aur rozmarra ke chhote Marathi vaakya.",
+      "isScriptUnit": false,
+      "needsReview": true,
+      "file": "units/unit-3-daily.json"
+    }
+  ]
+}
