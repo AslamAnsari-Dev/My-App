@@ -1,11 +1,11 @@
-const CACHE = 'my-application-v8';
+const CACHE = 'my-application-v9';
 const FILES = [
     './',
     './index.html',
-    './style.css',
-    './script.js',
+    './style.css?v=9',
+    './script.js?v=9',
     './manifest.json',
-    './hadith.js',
+    './hadith.js?v=9',
     './mll/index.html',
     './mll/manifest.webmanifest',
     './mll/css/style.css',
@@ -44,5 +44,27 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-    e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+    if (e.request.method !== 'GET') return;
+    const url = new URL(e.request.url);
+    if (url.origin !== self.location.origin) return;
+
+    e.respondWith(
+        fetch(e.request)
+            .then((networkResponse) => {
+                if (networkResponse && networkResponse.ok) {
+                    const copy = networkResponse.clone();
+                    caches.open(CACHE).then((c) => c.put(e.request, copy));
+                }
+                return networkResponse;
+            })
+            .catch(() =>
+                caches.match(e.request).then((cached) => {
+                    if (cached) return cached;
+                    if (e.request.mode === 'navigate') {
+                        return caches.match('./index.html');
+                    }
+                    return new Response('Offline', { status: 503, statusText: 'Offline' });
+                })
+            )
+    );
 });
