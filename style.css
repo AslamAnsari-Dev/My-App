@@ -1,332 +1,620 @@
+:root {
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface-2: #0f0f12;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    background: #121212;
-    color: #f1f1f1;
-    margin: 0;
-    padding: 16px;
-}
-h1 {
-    text-align: center;
-}
-section {
-    background: #1e1e1e;
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-}
-h2 {
-    margin-top: 0;
-    color: #4ade80;
-}
-h3 {
-    font-size: 17px;
-    color: #aebb7ff6;
-    margin: 12px 0 4px;
-}
-li {
-    padding: 6px 0;
-}   
-input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    margin-right: 8px;
-    vertical-align: middle;
-}
-summary {
-    cursor: pointer;
-    list-style: none;
-}
-summary::-webkit-detail-marker {
-    display: none;
-}
-details ul {
-    padding-left: 24px;
-    margin: 4px 0;
-}
-#tracker {
-    position: sticky; top: 0;
-    background: #121212;
-    padding: 8px 0 10px; z-index: 10;
-}
-#day-tabs {
-    display: flex;
-    gap: 4px;
-}
-#day-tabs button {
-  flex: 1;
-  padding: 8px 0;
-  background: #2a2a2a;
-  color: #f1f1f1;
-  border: 1px solid #444;
-  border-radius: 8px;
-  font-size: 13px;
-}
-#day-tabs button.active { 
-    background: #4ade80; 
-    color: #121212; 
-    font-weight: bold; 
-}
-#day-tabs button.today { 
-    border-color: #4ade80; 
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
 }
 
-input[type="checkbox"]:disabled { opacity: 0.5; }
-
-[hidden] { display: none !important; }
-
-body { padding-bottom: 80px; }
-
-footer {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: #121212;
-  padding: 10px;
-  border-top: 1px solid #333;
-  z-index: 20;
+[hidden] {
+  display: none !important;
 }
-#fg-open {
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header-date {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.header-title {
+  margin: 2px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.header-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- 2x2 Quick Launch Grid ---------- */
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quick-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
   width: 100%;
+  min-height: 64px;
   padding: 12px;
-  background: #4ade80;
-  color: #121212;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
-#fg-modal {
+.quick-tile:active {
+  transform: scale(0.97);
+  border-color: var(--border-strong);
+  background: #202024;
+}
+
+.tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.icon-emerald {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.icon-sky {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.icon-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.icon-violet {
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.tile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tile-text strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.tile-text small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Sahih al-Bukhari Card ---------- */
+.bukhari-card {
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: linear-gradient(155deg, rgba(6, 78, 59, 0.38) 0%, #18181b 55%, #18181b 100%);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.bukhari-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bukhari-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bukhari-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.bukhari-book {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+
+.bukhari-text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #f4f4f5;
+  white-space: pre-line;
+}
+
+.bukhari-toggle {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-bright);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bukhari-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bukhari-nav-btn,
+.bukhari-today-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(9, 9, 11, 0.6);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bukhari-today-btn {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.bukhari-nav-btn:active,
+.bukhari-today-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Sticky Day Tabs ---------- */
+#tracker {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 8px 0 12px;
+}
+
+#day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+#day-tabs button {
+  min-height: 38px;
+  padding: 6px 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#day-tabs button.today {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--accent-bright);
+}
+
+#day-tabs button.active {
+  background: var(--accent);
+  color: #09090b;
+  border-color: var(--accent);
+}
+
+/* ---------- Schedule Cards ---------- */
+.day-section h2 {
+  display: none;
+}
+
+.period-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.period-card h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.period-card:nth-child(3) h3 {
+  color: var(--amber);
+}
+
+.period-card:nth-child(4) h3 {
+  color: var(--violet);
+}
+
+.period-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.period-card > ul > li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.period-card > ul > li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.period-card > ul > li:last-child {
+  padding-bottom: 2px;
+}
+
+.period-card details ul {
+  margin: 8px 0 2px 30px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+.period-card details ul li {
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 13px;
+  transition: transform 0.15s ease;
+}
+
+details[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--accent-bright);
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0 12px 0 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Bottom Sheet Modals (Diet Calc + Food & Groom) ---------- */
+.sheet-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 30;
+  z-index: 35;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
 }
-#fg-box {
-  background: #1e1e1e;
+
+.sheet-box {
   width: 100%;
-  max-width: 600px;
-  max-height: 85vh;
+  max-width: 480px;
+  max-height: 86vh;
   overflow-y: auto;
-  border-radius: 16px 16px 0 0;
-  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
 }
-#fg-head {
+
+.sheet-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
-#fg-title { flex: 1; margin: 0; }
-#fg-head button {
-  background: #2a2a2a;
-  color: #f1f1f1;
-  border: 1px solid #444;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 16px;
+
+.sheet-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
 }
+
+.sheet-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Food & Groom Menu */
 #fg-menu {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+
 #fg-menu button {
-  padding: 14px 8px;
-  background: #2a2a2a;
-  color: #f1f1f1;
-  border: 1px solid #444;
-  border-radius: 10px;
-  font-size: 15px;
-}
-#fg-list { padding-left: 24px; }
-#hadith { 
-    text-align: center; 
-    margin: 8px 0 14px;
-    padding: 0 44px;
-}
-#hadith-text { 
-    font-size: 17px; 
-    line-height: 1.5; 
-    margin: 0 0 6px; 
-}
-#hadith-ref { 
-    font-size: 13px; 
-    color: #4ade80; 
-    margin: 0; 
+  min-height: 54px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-section h2 { display: none; }
+#fg-menu button:active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 
-/* ---------- Diet Calculator ---------- */
-#calc {
-  background: #1e1e1e;
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 12px;
+#fg-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+  font-size: 14px;
 }
-#calc summary {
-  font-weight: bold;
-  color: #4ade80;
-  font-size: 17px;
+
+#fg-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
-#calc-box { margin-top: 12px; }
+
+/* Diet Calculator */
 .calc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+
 .calc-grid label {
   display: flex;
   flex-direction: column;
-  font-size: 13px;
-  color: #aaa;
-  gap: 4px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
 }
-.calc-grid input, .calc-grid select {
-  padding: 10px;
-  background: #2a2a2a;
-  color: #f1f1f1;
-  border: 1px solid #444;
-  border-radius: 8px;
-  font-size: 15px;
+
+.calc-grid input,
+.calc-grid select {
   width: 100%;
-  box-sizing: border-box;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
 }
+
+.calc-grid input:focus,
+.calc-grid select:focus {
+  border-color: var(--accent);
+}
+
 .c-actions {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
-#c-reset {
-  width: 46px;
-  background: #2a2a2a;
-  color: #f1f1f1;
-  border: 1px solid #444;
-  border-radius: 10px;
-  font-size: 20px;
-}
+
 #c-go {
   flex: 1;
-  padding: 12px;
-  background: #4ade80;
-  color: #121212;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #09090b;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
 }
-#c-result { margin-top: 14px; }
+
+#c-reset {
+  width: 48px;
+  min-height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#c-result {
+  margin-top: 16px;
+}
+
 .c-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+
 .c-card {
-  background: #2a2a2a;
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 12px;
   text-align: center;
 }
-.c-card b { display: block; font-size: 20px; color: #4ade80; }
-.c-card span { font-size: 12px; color: #aaa; }
-.c-note { font-size: 13px; color: #aaa; margin: 10px 0 0; line-height: 1.5; }
-.c-warn { font-size: 13px; color: #fbbf24; margin: 10px 0 0; line-height: 1.5; }
 
-/* ---------- MLL Top-Right Icon & Overlay ---------- */
-#mll-open {
-  position: fixed;
-  top: calc(12px + env(safe-area-inset-top));
-  right: calc(12px + env(safe-area-inset-right));
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 10px;
-  background: #1e1e1e;
-  color: #4ade80;
-  border: 1px solid #444;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 25;
+.c-card b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-bright);
 }
-#mll-open:active {
-  transform: scale(0.95);
-  background: #2a2a2a;
+
+.c-card span {
+  font-size: 11px;
+  color: var(--muted);
 }
+
+.c-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.c-warn {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--amber);
+}
+
+/* ---------- Full-Screen Overlays (Gym + MLL) ---------- */
+#gym-overlay,
 #mll-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  background: #121212;
-}
-#mll-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
-  background: #121212;
-  border-bottom: 1px solid #333;
-  flex-shrink: 0;
-}
-#mll-close {
-  background: #2a2a2a;
-  color: #4ade80;
-  border: 1px solid #444;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-#mll-bar-title {
-  font-size: 15px;
-  font-weight: bold;
-  color: #f1f1f1;
-}
-#mll-frame {
-  flex: 1;
-  width: 100%;
-  border: 0;
-  background: #ffffff;
-}
-
-/* ---------- Gym Tracker Button, Top-Left Icon & Overlay ---------- */
-#gym-open {
-  position: fixed;
-  top: calc(12px + env(safe-area-inset-top));
-  left: calc(12px + env(safe-area-inset-left));
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 10px;
-  background: #1e1e1e;
-  color: #4ade80;
-  border: 1px solid #444;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 25;
-}
-#gym-open:active {
-  transform: scale(0.95);
-  background: #2a2a2a;
-}
-#gym-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
+  z-index: 45;
   display: flex;
   flex-direction: column;
   background: #09090b;
 }
-#gym-bar {
+
+#gym-bar,
+#mll-bar {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -335,22 +623,28 @@ section h2 { display: none; }
   border-bottom: 1px solid #27272a;
   flex-shrink: 0;
 }
-#gym-close {
+
+#gym-close,
+#mll-close {
   background: #18181b;
-  color: #4ade80;
+  color: #34d399;
   border: 1px solid #3f3f46;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: bold;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
 }
-#gym-bar-title {
+
+#gym-bar-title,
+#mll-bar-title {
   font-size: 15px;
-  font-weight: bold;
+  font-weight: 700;
   color: #f4f4f5;
 }
-#gym-frame {
+
+#gym-frame,
+#mll-frame {
   flex: 1;
   width: 100%;
   border: 0;
