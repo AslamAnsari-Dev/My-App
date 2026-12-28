@@ -12,13 +12,6 @@ document.getElementById('hadith-ref').textContent = hadith.ref;
 const todayDate = now.toDateString();
 const todayName = WEEK[now.getDay()];
 
-function dateKey(d) {
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return d.getFullYear() + '-' + m + '-' + day;
-}
-const todayKey = dateKey(now);
-
 function sectionOf(name) {
   return Array.from(sections).find(
     (s) => s.querySelector('h2').textContent.trim() === name
@@ -36,50 +29,6 @@ boxes.forEach((box, i) => {
   box.checked = saved[i] || false;
   box.disabled = !todaySection.contains(box);
 });
-
-// --- history ---
-function saveHistory(done, total, percent) {
-  const history = JSON.parse(localStorage.getItem('history')) || {};
-  history[todayKey] = { done: done, total: total, percent: percent };
-  localStorage.setItem('history', JSON.stringify(history));
-}
-
-function updateMonth() {
-  const history = JSON.parse(localStorage.getItem('history')) || {};
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const daysPassed = now.getDate();
-
-  let sum = 0;
-  let tracked = 0;
-  for (let d = 1; d <= daysPassed; d++) {
-    const entry = history[dateKey(new Date(year, month, d))];
-    if (entry) {
-      sum += entry.percent;
-      tracked++;
-    }
-  }
-  const avg = Math.round(sum / daysPassed);
-  const monthName = now.toLocaleString('en-US', { month: 'long' });
-
-  document.getElementById('month-text').textContent =
-    monthName + ': ' + avg + '% average (' + tracked + '/' + daysPassed + ' day tracked)';
-}
-
-// --- tracker ---
-function updateTracker(shouldSave) {
-  const tasks = Array.from(todaySection.querySelectorAll('input[type="checkbox"]'))
-    .filter((cb) => !cb.closest('summary'));
-
-  const done = tasks.filter((cb) => cb.checked).length;
-  const percent = Math.round((done / tasks.length) * 100);
-
-    document.getElementById('tracker-text').textContent = 'Today: ' + percent + '%';
-  document.getElementById('tracker-fill').style.width = percent + '%';
-
-  if (shouldSave) saveHistory(done, tasks.length, percent);
-  updateMonth();
-}
 
 // --- day tabs ---
 const tabsBox = document.getElementById('day-tabs');
@@ -105,14 +54,12 @@ weekOrder.forEach((name) => {
 });
 
 showDay(todayName);
-updateTracker(false);
 
 // --- tick change ---
 boxes.forEach((box) => {
   box.addEventListener('change', () => {
     const state = Array.from(boxes).map((b) => b.checked);
     localStorage.setItem('checks', JSON.stringify({ date: todayDate, state: state }));
-    updateTracker(true);
   });
 });
 
@@ -369,7 +316,6 @@ const gymOverlay = document.getElementById('gym-overlay');
 const gymFrame = document.getElementById('gym-frame');
 const gymOpenBtn = document.getElementById('gym-open');
 const gymCloseBtn = document.getElementById('gym-close');
-const gymLaunchBtns = document.querySelectorAll('.gym-launch-btn');
 
 function openGym() {
   if (!gymFrame.getAttribute('src')) {
@@ -386,7 +332,6 @@ function closeGym() {
 
 gymOpenBtn.addEventListener('click', openGym);
 gymCloseBtn.addEventListener('click', closeGym);
-gymLaunchBtns.forEach((btn) => btn.addEventListener('click', openGym));
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
