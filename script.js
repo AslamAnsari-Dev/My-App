@@ -363,6 +363,34 @@ function closeMll() {
 
 mllOpenBtn.addEventListener('click', openMll);
 mllCloseBtn.addEventListener('click', closeMll);
+
+// ---------- Gym Tracker Overlay ----------
+const gymOverlay = document.getElementById('gym-overlay');
+const gymFrame = document.getElementById('gym-frame');
+const gymOpenBtn = document.getElementById('gym-open');
+const gymCloseBtn = document.getElementById('gym-close');
+const gymLaunchBtns = document.querySelectorAll('.gym-launch-btn');
+
+function openGym() {
+  if (!gymFrame.getAttribute('src')) {
+    gymFrame.setAttribute('src', gymFrame.dataset.src);
+  }
+  gymOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGym() {
+  gymOverlay.hidden = true;
+  document.body.style.overflow = '';
+}
+
+gymOpenBtn.addEventListener('click', openGym);
+gymCloseBtn.addEventListener('click', closeGym);
+gymLaunchBtns.forEach((btn) => btn.addEventListener('click', openGym));
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !mllOverlay.hidden) closeMll();
+  if (e.key === 'Escape') {
+    if (!gymOverlay.hidden) closeGym();
+    if (!mllOverlay.hidden) closeMll();
+  }
 });

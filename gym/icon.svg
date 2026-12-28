@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#09090b"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#10b981" stroke-width="14" opacity="0.35"/>
+  <!-- Stylized dumbbell -->
+  <rect x="148" y="238" width="216" height="36" rx="18" fill="#10b981"/>
+  <rect x="108" y="168" width="46" height="176" rx="18" fill="#10b981"/>
+  <rect x="358" y="168" width="46" height="176" rx="18" fill="#10b981"/>
+  <rect x="66" y="200" width="32" height="112" rx="14" fill="#34d399"/>
+  <rect x="414" y="200" width="32" height="112" rx="14" fill="#34d399"/>
+</svg>
