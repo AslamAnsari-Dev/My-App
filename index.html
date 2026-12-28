@@ -8,9 +8,20 @@
   <meta name="theme-color" content="#121212">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My App</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
+<button id="gym-open" type="button" aria-label="Open Aslam Gym Tracker" title="Gym Tracker">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m6.5 6.5 11 11"></path>
+    <path d="m21 21-1-1"></path>
+    <path d="m3 3 1 1"></path>
+    <path d="m18 22 4-4"></path>
+    <path d="m2 6 4-4"></path>
+    <path d="m3 10 7-7"></path>
+    <path d="m14 21 7-7"></path>
+  </svg>
+</button>
 <button id="mll-open" type="button" aria-label="Open My Learning Language (MLL)" title="MLL — My Learning Language">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="m5 8 6 6"></path>
@@ -88,13 +99,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Lat Pulldown(4x10)</li>
-          <li><input type="checkbox"> Barbell Row(3x10)</li>
-          <li><input type="checkbox"> Seated Cable Row(3x12)</li>
-          <li><input type="checkbox"> Barbell Curl(3x12)</li>
-          <li><input type="checkbox"> Hammer Curl(3x10)</li>
-          <li><input type="checkbox"> Pull-Up</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li><input type="checkbox"> Learning</li>
@@ -198,11 +205,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Treadmill Jog(25 Min)</li>
-          <li><input type="checkbox"> Rowing Machine(3x10)</li>
-          <li><input type="checkbox"> Bicycle Crunches(3x20)</li>
-          <li><input type="checkbox"> Russian Twist (3x30)</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li>
@@ -337,12 +342,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Bench Press(4x10)</li>
-          <li><input type="checkbox"> Incline Dumbell Press(3x10)</li>
-          <li><input type="checkbox"> Chest Fly(3x12)</li>
-          <li><input type="checkbox"> Tricep Dips(3x10)</li>
-          <li><input type="checkbox"> Tricep Rope Pushdown(3x12)</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li><input type="checkbox"> Learning</li>
@@ -446,11 +448,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Treadmill Incline walk(15 Min)</li>
-          <li><input type="checkbox"> High Knees(3 x 30sec)</li>
-          <li><input type="checkbox"> Burpees(3x12)</li>
-          <li><input type="checkbox"> Jump Squats(3x12)</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li><input type="checkbox"> Learning</li>
@@ -554,12 +554,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Squats(4x10)</li>
-          <li><input type="checkbox"> Lunges(3x10)</li>
-          <li><input type="checkbox"> Leg Press(3x12)</li>
-          <li><input type="checkbox"> Leg Curls(3x12)</li>
-          <li><input type="checkbox"> calf Raise(3x20)</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li>
@@ -695,12 +692,9 @@
       <details>
         <summary><input type="checkbox"> Gym</summary>
         <ul>
-          <li><input type="checkbox"> Treadmill(25 Min)</li>
-          <li><input type="checkbox"> Sprint(5 Min)</li>
-          <li><input type="checkbox"> walk(5 Min)</li>
-          <li><input type="checkbox"> Jump Rope(3 x 1Min)</li>
-          <li><input type="checkbox"> Mountain Climber(3x30)</li>
+          <li><input type="checkbox"> Today's Workout Done</li>
         </ul>
+        <button type="button" class="gym-launch-btn">Open Gym Tracker →</button>
       </details>
     </li>
     <li><input type="checkbox"> Learning</li>
@@ -898,6 +892,13 @@
     <ul id="fg-list" hidden></ul>
   </div>
 </div>
+<div id="gym-overlay" hidden>
+  <div id="gym-bar">
+    <button id="gym-close" type="button" aria-label="Back to My App">← My App</button>
+    <span id="gym-bar-title">Aslam Gym Tracker</span>
+  </div>
+  <iframe id="gym-frame" data-src="gym/index.html" title="Aslam Gym Tracker"></iframe>
+</div>
 <div id="mll-overlay" hidden>
   <div id="mll-bar">
     <button id="mll-close" type="button" aria-label="Back to My App">← My App</button>
@@ -905,7 +906,7 @@
   </div>
   <iframe id="mll-frame" data-src="mll/index.html" title="My Learning Language (MLL)"></iframe>
 </div>
-  <script src="hadith.js?v=9"></script>
-  <script src="script.js?v=9"></script>  
+  <script src="hadith.js?v=10"></script>
+  <script src="script.js?v=10"></script>  
 </body>
 </html>

@@ -1,13 +1,19 @@
-const CACHE = 'my-application-v10';
+const CACHE = 'my-application-v11';
 const FILES = [
     './',
     './index.html',
-    './style.css?v=9',
-    './script.js?v=9',
+    './style.css?v=10',
+    './script.js?v=10',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',
-    './hadith.js?v=9',
+    './hadith.js?v=10',
+    './gym/index.html',
+    './gym/icon.svg',
+    './gym/pwa-192x192.png',
+    './gym/pwa-512x512.png',
+    './gym/assets/index-DKvdpE7v.css',
+    './gym/assets/index-Zn8DzOYK.js',
     './mll/index.html',
     './mll/manifest.webmanifest',
     './mll/css/style.css',
