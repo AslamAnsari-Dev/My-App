@@ -1,13 +1,13 @@
-const CACHE = 'my-application-v11';
+const CACHE = 'my-application-v12';
 const FILES = [
     './',
     './index.html',
-    './style.css?v=10',
-    './script.js?v=10',
+    './style.css?v=11',
+    './script.js?v=11',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',
-    './hadith.js?v=10',
+    './hadith.js?v=11',
     './gym/index.html',
     './gym/icon.svg',
     './gym/pwa-192x192.png',
