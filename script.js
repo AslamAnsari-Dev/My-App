@@ -199,29 +199,30 @@ const FG = {
   "Protein Foods": ["Chicken breast", "Eggs", "Paneer", "Dal", "Chana", "Curd"],
   "Healthy Drinks": ["Warm water", "Green tea", "Nimbu pani", "Coconut water"],
   "Chicken Salad Recipe": [
-    "Ingredients: 150-200g Boiled chicken, capsicum, cucumber, tomato, onion, lemon & salt,",
-    "1. Chicken ko namak-mirch ke saath boil ya pan mein cook karo",
-    "2. Thanda hone par chhote tukde kar lo",
-    "3. Sabzi barik kaat lo",
-    "4. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 150-200g boiled chicken, capsicum, cucumber, tomato, onion, lemon & salt",
+    "1. Boil or pan-cook the chicken with salt and chilli",
+    "2. Once cooled, cut it into small pieces",
+    "3. Finely chop the vegetables",
+    "4. Mix everything in a bowl and squeeze lemon juice on top"
   ],
   "Sprout Salad Recipe": [
-    "Ingredients: 100-150g Boiled Moong Sprout, cucumber, tomato, onion, lemon & salt,",
-    "1. Boiled Moong me Add karo Veggies",
-    "2. Chaat masala add karo",
-    "3. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 100-150g boiled moong sprouts, cucumber, tomato, onion, lemon & salt",
+    "1. Add the chopped veggies to the boiled moong sprouts",
+    "2. Add chaat masala",
+    "3. Mix everything in a bowl and squeeze lemon juice on top"
   ],
-  "Veg Salad Recipe": [
-    "Ingredients: Cucumber, Tomato, Onion, Carrot, Capsicum,",
-    "1. Barik Kaat lo sab",
-    "2. Add Curd, Lemon & salt",
-    "3. Sab ek bowl mein mila lo Olive Oil ke saath"
+  "Besan Chilla": [
+    "Ingredients: Onion, tomato, chilli, besan",
+    "1. Finely chop the onion, tomato, and chilli",
+    "2. Make a thin paste of besan with water",
+    "3. Mix the chopped ingredients into the besan paste",
+    "4. Cook the chilla on a hot tawa"
   ],
   "Soya-chunk Salad Recipe": [
-    "Ingredients: 50g Curd, 50g Soya Chunk, cucumber, tomato, onion, Capsicum, lemon & salt,",
-    "1. Boiled Soya Chunks me Add karo Veggies",
-    "2. Curd add karo",
-    "3. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 50g curd, 50g soya chunks, cucumber, tomato, onion, capsicum, lemon & salt",
+    "1. Add the chopped veggies to the boiled soya chunks",
+    "2. Add curd",
+    "3. Mix everything in a bowl and squeeze lemon juice on top"
   ],
   "Hair Care": [
     "Pumpkin seed oil — helps block DHT and is a silent performer",
@@ -274,15 +275,15 @@ const FG = {
     "mix it well"
   ],
   "Laddoo recipe": [
-    "Ingredients: Makhana 100g, Dates 250g, Jaggery 200g, Almonds 100g, Cashews 100g, Dry coconut 100g, Ghee 100g, Methi dana 50g, Gond 50g, Flax seeds 50g, Cardamom 5g, Nutmeg 1",
-    "1. Makhana dry roast karo jab tak crispy ho",
-    "2. Almond, cashew, coconut, flax seeds alag-alag medium flame pe roast karo",
-    "3. Methi dana halka roast karke pees lo (sirf 1-2 tsp use karna)",
-    "4. Gond ko ghee mein puff hone tak roast karo, thanda hone par crush karo",
-    "5. Dates ka beej nikaal ke paste banao",
-    "6. Jaggery ko 2-3 tsp ghee ke saath halka gaadha hone tak pighlao",
-    "7. Sab mix karke laddoo banao",
-    "8. Air tight container mein rakho"
+    "Ingredients: Makhana 100g, Dates 250g, Jaggery 200g, Almonds 100g, Cashews 100g, Dry coconut 100g, Ghee 100g, Fenugreek seeds (methi dana) 50g, Edible gum (gond) 50g, Flax seeds 50g, Cardamom 5g, Nutmeg 1",
+    "1. Dry roast the makhana until crispy",
+    "2. Roast the almonds, cashews, dry coconut, and flax seeds separately on medium flame",
+    "3. Lightly roast the fenugreek seeds and grind them (use only 1-2 tsp)",
+    "4. Roast the gond in ghee until it puffs up, then crush it once cooled",
+    "5. Remove the seeds from the dates and blend into a paste",
+    "6. Melt the jaggery with 2-3 tsp of ghee until slightly thick",
+    "7. Mix everything together and shape into laddoos",
+    "8. Store in an airtight container"
   ]
 };
 
