@@ -73,11 +73,11 @@
         {
           "id": "mr-u2-l2-e1",
           "type": "listen_see",
-          "prompt": "Dekho aur suno: 'Mera naam Aslam hai'",
-          "targetText": "माझं नाव असलम आहे.",
-          "ttsText": "माझं नाव असलम आहे.",
-          "transliteration": "Mājha nāva Aslam āhe.",
-          "meaning": "Mera naam Aslam hai.",
+          "prompt": "Dekho aur suno: 'My name is Raj'",
+          "targetText": "माझं नाव राज आहे.",
+          "ttsText": "माझं नाव राज आहे.",
+          "transliteration": "Mājha nāva Rāj āhe.",
+          "meaning": "My name is Raj.",
           "cognateTip": "Hindi 'मेरा नाम' -> Marathi 'माझं नाव' (mājha nāva)."
         },
         {
@@ -115,11 +115,11 @@
         {
           "id": "mr-u2-l2-e5",
           "type": "speak",
-          "prompt": "Suno aur apna naam lagakar zor se bolo:",
-          "targetText": "माझं नाव असलम आहे.",
-          "ttsText": "माझं नाव असलम आहे.",
-          "transliteration": "Mājha nāva Aslam āhe.",
-          "meaning": "Mera naam Aslam hai."
+          "prompt": "Listen and say it aloud with your own name:",
+          "targetText": "माझं नाव राज आहे.",
+          "ttsText": "माझं नाव राज आहे.",
+          "transliteration": "Mājha nāva Rāj āhe.",
+          "meaning": "My name is Raj."
         }
       ]
     },
