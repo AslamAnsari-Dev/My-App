@@ -369,7 +369,7 @@ function calcDiet() {
   out.hidden = false;
 
   if (!(h > 0 && w > 0 && t > 0 && age > 0)) {
-    out.innerHTML = '<p class="c-warn">Height, weight, target aur age sahi daalo.</p>';
+    out.innerHTML = '<p class="c-warn">Please enter valid height, weight, target weight, and age.</p>';
     return;
   }
 
@@ -399,12 +399,12 @@ function calcDiet() {
   let timeLine = '';
   if (goal !== 'Maintain' && Math.abs(weekly) > 0.05) {
     const weeks = Math.ceil(Math.abs(t - w) / Math.abs(weekly));
-    timeLine = 'Andaza: ~' + Math.abs(weekly).toFixed(2) + ' kg/week, target tak ~' + weeks + ' hafte.';
+    timeLine = 'Estimate: ~' + Math.abs(weekly).toFixed(2) + ' kg/week, ~' + weeks + ' weeks to target.';
   }
 
   const bmiTarget = t / ((h / 100) * (h / 100));
   const warn = bmiTarget < 18.5
-    ? '<p class="c-warn">Target weight ka BMI ' + bmiTarget.toFixed(1) + ' hai, jo kam hai. Target dobara check karo ya doctor/dietitian se pooch lo.</p>'
+    ? '<p class="c-warn">Target weight BMI is ' + bmiTarget.toFixed(1) + ', which is underweight. Please review your target or consult a doctor/dietitian.</p>'
     : '';
 
   out.innerHTML =
@@ -418,7 +418,7 @@ function calcDiet() {
     '</div>' +
     '<p class="c-note">Goal: ' + goal + ' | BMR: ' + Math.round(bmr) + ' | Maintenance: ' + Math.round(tdee) + ' kcal<br>' + timeLine + '</p>' +
     warn +
-    '<p class="c-note">Ye ek andaza hai (Mifflin-St Jeor formula). 2-3 hafte track karke dekho, weight na badle to calories thodi adjust karo.</p>';
+    '<p class="c-note">This is an estimate (Mifflin-St Jeor formula). Track for 2-3 weeks and adjust calories slightly if your weight does not change.</p>';
 }
 
 document.getElementById('c-go').addEventListener('click', calcDiet);
