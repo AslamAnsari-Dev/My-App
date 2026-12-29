@@ -1,9 +1,9 @@
-const CACHE = 'my-application-v15';
+const CACHE = 'my-application-v16';
 const FILES = [
     './',
     './index.html',
     './style.css?v=13',
-    './script.js?v=14',
+    './script.js?v=15',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',
