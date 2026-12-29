@@ -21,54 +21,54 @@ document.getElementById('header-date').textContent = now.toLocaleDateString('en-
 });
 document.getElementById('header-day-pill').textContent = todayName;
 
-function sectionOf(name) {
-  return Array.from(sections).find(
-    (s) => s.querySelector('h2').textContent.trim() === name
-  );
-}
-const todaySection = sectionOf(todayName);
-
-// ---------- Checkboxes (today only) ----------
-const data = JSON.parse(localStorage.getItem('checks'));
-let saved = [];
-if (data && data.date === todayDate) {
-  saved = data.state;
-}
-boxes.forEach((box, i) => {
-  box.checked = saved[i] || false;
-  box.disabled = !todaySection.contains(box);
-});
-
-boxes.forEach((box) => {
-  box.addEventListener('change', () => {
-    const state = Array.from(boxes).map((b) => b.checked);
-    localStorage.setItem('checks', JSON.stringify({ date: todayDate, state }));
-  });
-});
-
-// ---------- Day Tabs ----------
+// ---------- Checkboxes & Day Tabs (if schedule exists) ----------
 const tabsBox = document.getElementById('day-tabs');
+if (tabsBox && sections.length) {
+  function sectionOf(name) {
+    return Array.from(sections).find(
+      (s) => s.querySelector('h2').textContent.trim() === name
+    );
+  }
+  const todaySection = sectionOf(todayName);
 
-function showDay(name) {
-  sections.forEach((s) => {
-    const sName = s.querySelector('h2').textContent.trim();
-    s.style.display = sName === name ? 'block' : 'none';
+  const data = JSON.parse(localStorage.getItem('checks'));
+  let saved = [];
+  if (data && data.date === todayDate) {
+    saved = data.state;
+  }
+  boxes.forEach((box, i) => {
+    box.checked = saved[i] || false;
+    box.disabled = !todaySection || !todaySection.contains(box);
   });
-  tabsBox.querySelectorAll('button').forEach((b) => {
-    b.classList.toggle('active', b.dataset.day === name);
+
+  boxes.forEach((box) => {
+    box.addEventListener('change', () => {
+      const state = Array.from(boxes).map((b) => b.checked);
+      localStorage.setItem('checks', JSON.stringify({ date: todayDate, state }));
+    });
   });
+
+  function showDay(name) {
+    sections.forEach((s) => {
+      const sName = s.querySelector('h2').textContent.trim();
+      s.style.display = sName === name ? 'block' : 'none';
+    });
+    tabsBox.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('active', b.dataset.day === name);
+    });
+  }
+
+  const weekOrder = WEEK.slice(1).concat(WEEK[0]); // Monday to Sunday
+  weekOrder.forEach((name) => {
+    const btn = document.createElement('button');
+    btn.textContent = name.slice(0, 3);
+    btn.dataset.day = name;
+    if (name === todayName) btn.classList.add('today');
+    btn.addEventListener('click', () => showDay(name));
+    tabsBox.appendChild(btn);
+  });
+  showDay(todayName);
 }
-
-const weekOrder = WEEK.slice(1).concat(WEEK[0]); // Monday to Sunday
-weekOrder.forEach((name) => {
-  const btn = document.createElement('button');
-  btn.textContent = name.slice(0, 3);
-  btn.dataset.day = name;
-  if (name === todayName) btn.classList.add('today');
-  btn.addEventListener('click', () => showDay(name));
-  tabsBox.appendChild(btn);
-});
-showDay(todayName);
 
 // ---------- Sahih al-Bukhari Sequential Daily Loop ----------
 const BUKHARI_STORAGE_KEY = 'bukhariProgress';
