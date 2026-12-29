@@ -1,23 +1,25 @@
-const WEEK = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const boxes = document.querySelectorAll('input[type="checkbox"]');
-const sections = document.querySelectorAll('section');
+const sections = document.querySelectorAll('.day-section');
 
 const now = new Date();
-// ---------- Daily Hadith ----------
-const startOfYear = new Date(now.getFullYear(), 0, 0);
-const dayOfYear = Math.floor((now - startOfYear) / 86400000);
-const hadith = HADITH[dayOfYear % HADITH.length];
-document.getElementById('hadith-text').textContent = hadith.text;
-document.getElementById('hadith-ref').textContent = hadith.ref;
 const todayDate = now.toDateString();
 const todayName = WEEK[now.getDay()];
 
-function dateKey(d) {
+function localDateKey(d = new Date()) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return d.getFullYear() + '-' + m + '-' + day;
 }
-const todayKey = dateKey(now);
+const todayKey = localDateKey(now);
+
+// Header date & weekday pill
+document.getElementById('header-date').textContent = now.toLocaleDateString('en-IN', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+});
+document.getElementById('header-day-pill').textContent = todayName;
 
 function sectionOf(name) {
   return Array.from(sections).find(
@@ -26,7 +28,7 @@ function sectionOf(name) {
 }
 const todaySection = sectionOf(todayName);
 
-// --- ticks load (aaj ki date ho to) ---
+// ---------- Checkboxes (today only) ----------
 const data = JSON.parse(localStorage.getItem('checks'));
 let saved = [];
 if (data && data.date === todayDate) {
@@ -37,51 +39,14 @@ boxes.forEach((box, i) => {
   box.disabled = !todaySection.contains(box);
 });
 
-// --- history ---
-function saveHistory(done, total, percent) {
-  const history = JSON.parse(localStorage.getItem('history')) || {};
-  history[todayKey] = { done: done, total: total, percent: percent };
-  localStorage.setItem('history', JSON.stringify(history));
-}
+boxes.forEach((box) => {
+  box.addEventListener('change', () => {
+    const state = Array.from(boxes).map((b) => b.checked);
+    localStorage.setItem('checks', JSON.stringify({ date: todayDate, state }));
+  });
+});
 
-function updateMonth() {
-  const history = JSON.parse(localStorage.getItem('history')) || {};
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const daysPassed = now.getDate();
-
-  let sum = 0;
-  let tracked = 0;
-  for (let d = 1; d <= daysPassed; d++) {
-    const entry = history[dateKey(new Date(year, month, d))];
-    if (entry) {
-      sum += entry.percent;
-      tracked++;
-    }
-  }
-  const avg = Math.round(sum / daysPassed);
-  const monthName = now.toLocaleString('en-US', { month: 'long' });
-
-  document.getElementById('month-text').textContent =
-    monthName + ': ' + avg + '% average (' + tracked + '/' + daysPassed + ' day tracked)';
-}
-
-// --- tracker ---
-function updateTracker(shouldSave) {
-  const tasks = Array.from(todaySection.querySelectorAll('input[type="checkbox"]'))
-    .filter((cb) => !cb.closest('summary'));
-
-  const done = tasks.filter((cb) => cb.checked).length;
-  const percent = Math.round((done / tasks.length) * 100);
-
-    document.getElementById('tracker-text').textContent = 'Today: ' + percent + '%';
-  document.getElementById('tracker-fill').style.width = percent + '%';
-
-  if (shouldSave) saveHistory(done, tasks.length, percent);
-  updateMonth();
-}
-
-// --- day tabs ---
+// ---------- Day Tabs ----------
 const tabsBox = document.getElementById('day-tabs');
 
 function showDay(name) {
@@ -94,7 +59,7 @@ function showDay(name) {
   });
 }
 
-const weekOrder = WEEK.slice(1).concat(WEEK[0]); // Monday se Sunday
+const weekOrder = WEEK.slice(1).concat(WEEK[0]); // Monday to Sunday
 weekOrder.forEach((name) => {
   const btn = document.createElement('button');
   btn.textContent = name.slice(0, 3);
@@ -103,56 +68,168 @@ weekOrder.forEach((name) => {
   btn.addEventListener('click', () => showDay(name));
   tabsBox.appendChild(btn);
 });
-
 showDay(todayName);
-updateTracker(false);
 
-// --- tick change ---
-boxes.forEach((box) => {
-  box.addEventListener('change', () => {
-    const state = Array.from(boxes).map((b) => b.checked);
-    localStorage.setItem('checks', JSON.stringify({ date: todayDate, state: state }));
-    updateTracker(true);
-  });
+// ---------- Sahih al-Bukhari Sequential Daily Loop ----------
+const BUKHARI_STORAGE_KEY = 'bukhariProgress';
+const BUKHARI_PREVIEW_LIMIT = 360;
+
+const hadithTextEl = document.getElementById('hadith-text');
+const hadithRefEl = document.getElementById('hadith-ref');
+const hadithBookEl = document.getElementById('hadith-book');
+const hadithToggleBtn = document.getElementById('hadith-toggle');
+const hadithPrevBtn = document.getElementById('hadith-prev');
+const hadithNextBtn = document.getElementById('hadith-next');
+const hadithTodayBtn = document.getElementById('hadith-today');
+
+let bukhariList = [];
+let todayBukhariIndex = 0;
+let viewingIndex = 0;
+let isExpanded = false;
+
+function loadBukhariProgress(total) {
+  let state = null;
+  try {
+    state = JSON.parse(localStorage.getItem(BUKHARI_STORAGE_KEY));
+  } catch {
+    state = null;
+  }
+
+  if (!state || typeof state.index !== 'number') {
+    state = { index: 0, lastDate: todayKey };
+    localStorage.setItem(BUKHARI_STORAGE_KEY, JSON.stringify(state));
+    return 0;
+  }
+
+  let idx = ((state.index % total) + total) % total;
+  if (state.lastDate !== todayKey) {
+    // Advance exactly +1 sequential hadith per new calendar day, looping back to #1 after the end.
+    idx = (idx + 1) % total;
+    state = { index: idx, lastDate: todayKey };
+    localStorage.setItem(BUKHARI_STORAGE_KEY, JSON.stringify(state));
+  }
+  return idx;
+}
+
+function renderBukhari() {
+  if (!bukhariList.length) return;
+  const item = bukhariList[viewingIndex];
+  const total = bukhariList.length;
+  const labelNum = item.n || (viewingIndex + 1);
+
+  hadithRefEl.textContent = `#${labelNum} • ${viewingIndex + 1}/${total}`;
+  if (item.b) {
+    hadithBookEl.textContent = item.b;
+    hadithBookEl.hidden = false;
+  } else {
+    hadithBookEl.hidden = true;
+  }
+
+  const fullText = item.t || '';
+  const needsTruncate = fullText.length > BUKHARI_PREVIEW_LIMIT;
+  if (needsTruncate && !isExpanded) {
+    hadithTextEl.textContent = fullText.slice(0, BUKHARI_PREVIEW_LIMIT).trimEnd() + '…';
+    hadithToggleBtn.textContent = 'Read full hadith';
+    hadithToggleBtn.hidden = false;
+  } else {
+    hadithTextEl.textContent = fullText;
+    if (needsTruncate) {
+      hadithToggleBtn.textContent = 'Show less';
+      hadithToggleBtn.hidden = false;
+    } else {
+      hadithToggleBtn.hidden = true;
+    }
+  }
+
+  hadithTodayBtn.hidden = viewingIndex === todayBukhariIndex;
+}
+
+hadithToggleBtn.addEventListener('click', () => {
+  isExpanded = !isExpanded;
+  renderBukhari();
 });
 
+hadithPrevBtn.addEventListener('click', () => {
+  if (!bukhariList.length) return;
+  viewingIndex = (viewingIndex - 1 + bukhariList.length) % bukhariList.length;
+  isExpanded = false;
+  renderBukhari();
+});
+
+hadithNextBtn.addEventListener('click', () => {
+  if (!bukhariList.length) return;
+  viewingIndex = (viewingIndex + 1) % bukhariList.length;
+  isExpanded = false;
+  renderBukhari();
+});
+
+hadithTodayBtn.addEventListener('click', () => {
+  viewingIndex = todayBukhariIndex;
+  isExpanded = false;
+  renderBukhari();
+});
+
+async function initBukhari() {
+  try {
+    const res = await fetch('./data/bukhari.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = await res.json();
+    if (!Array.isArray(list) || !list.length) throw new Error('Empty dataset');
+    bukhariList = list;
+    todayBukhariIndex = loadBukhariProgress(bukhariList.length);
+    viewingIndex = todayBukhariIndex;
+    renderBukhari();
+  } catch {
+    hadithRefEl.textContent = 'Offline';
+    hadithTextEl.textContent =
+      'Sahih al-Bukhari could not load yet. Connect to the internet once and refresh to save it offline.';
+  }
+}
+initBukhari();
+
+// ---------- Service Worker ----------
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 
-// ---------- Food & Groom ----------
+// ---------- Food & Groom Modal ----------
 const FG = {
   "Fruits": ["Pineapple", "Apple", "Orange", "Papaya", "Guava", "Pomegranate", "Watermelon"],
   "Vegetables": ["Spinach", "Cauliflower", "Laukey", "Mushroom", "Kaddoo", "Cabbage", "Bhindi"],
   "Protein Foods": ["Chicken breast", "Eggs", "Paneer", "Dal", "Chana", "Curd"],
   "Healthy Drinks": ["Warm water", "Green tea", "Nimbu pani", "Coconut water"],
-  
   "Chicken Salad Recipe": [
-    "Ingredients: 150-200g Boiled chicken, capsicum, cucumber, tomato, onion, lemon & salt,",
-    "1. Chicken ko namak-mirch ke saath boil ya pan mein cook karo",
-    "2. Thanda hone par chhote tukde kar lo",
-    "3. Sabzi barik kaat lo",
-    "4. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 150-200g boiled chicken, capsicum, cucumber, tomato, onion, lemon & salt",
+    "1. Boil or pan-cook the chicken with salt and chilli",
+    "2. Once cooled, cut it into small pieces",
+    "3. Finely chop the vegetables",
+    "4. Mix everything in a bowl and squeeze lemon juice on top"
   ],
   "Sprout Salad Recipe": [
-    "Ingredients: 100-150g Boiled Moong Sprout, cucumber, tomato, onion, lemon & salt,",
-    "1. Boiled Moong me Add karo Veggies",
-    "2. Chaat masala add karo",
-    "3. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 100-150g boiled moong sprouts, cucumber, tomato, onion, lemon & salt",
+    "1. Add the chopped veggies to the boiled moong sprouts",
+    "2. Add chaat masala",
+    "3. Mix everything in a bowl and squeeze lemon juice on top"
   ],
-  "Veg Salad Recipe": [
-    "Ingredients: Cucumber, Tomato, Onion, Carrot, Capsicum,",
-    "1. Barik Kaat lo sab",
-    "2. Add Curd, Lemon & salt",
-    "3. Sab ek bowl mein mila lo Olive Oil ke saath"
+  "Besan Chilla": [
+    "Ingredients: Onion, tomato, chilli, besan",
+    "1. Finely chop the onion, tomato, and chilli",
+    "2. Make a thin paste of besan with water",
+    "3. Mix the chopped ingredients into the besan paste",
+    "4. Cook the chilla on a hot tawa"
   ],
   "Soya-chunk Salad Recipe": [
-    "Ingredients: 50g Curd, 50g Soya Chunk, cucumber, tomato, onion, Capsicum, lemon & salt,",
-    "1. Boiled Soya Chunks me Add karo Veggies",
-    "2. Curd add karo",
-    "3. Sab ek bowl mein mila ke upar se nimbu nichod do"
+    "Ingredients: 50g curd, 50g soya chunks, cucumber, tomato, onion, capsicum, lemon & salt",
+    "1. Add the chopped veggies to the boiled soya chunks",
+    "2. Add curd",
+    "3. Mix everything in a bowl and squeeze lemon juice on top"
   ],
-  "Hair Care": ["Pumpkin seed oil — helps block DHT and is a silent performer", "Rosemary essential oil — mix it with coconut/almond oil before applying", "Bhringraj oil — an Ayurvedic OG for hair, known for supporting hair density", "Saw palmetto oil — a natural DHT blocker that not many people know about", "Kalonji oil — helps with scalp inflammation and dandruff-causing fungus",
+  "Hair Care": [
+    "Pumpkin seed oil — helps block DHT and is a silent performer",
+    "Rosemary essential oil — mix it with coconut/almond oil before applying",
+    "Bhringraj oil — an Ayurvedic OG for hair, known for supporting hair density",
+    "Saw palmetto oil — a natural DHT blocker that not many people know about",
+    "Kalonji oil — helps with scalp inflammation and dandruff-causing fungus"
   ],
   "Tooth Care": [
     "Ingredients:, 50g Fitkari, 10g Desi Mishri, 20g Haldi, 40g Laung, 80g Sendha namak",
@@ -168,7 +245,7 @@ const FG = {
     "Ingredient: 100g Chhoti ilaichi, 100g Sounf, 100g Badam, 50g kali Mirich, 50g misri",
     "1. make a fine Powder",
     "2. 1 TBSP in Morning, 1TBSP After Dinner",
-    "3. Use Eyeglases while using Devices & dont stare screen continuosly",
+    "3. Use Eyeglases while using Devices & dont stare screen continuosly"
   ],
   "Health Care": [
     "1. Foods for Muscle:",
@@ -198,16 +275,16 @@ const FG = {
     "mix it well"
   ],
   "Laddoo recipe": [
-    "Ingredients: Makhana 100g, Dates 250g, Jaggery 200g, Almonds 100g, Cashews 100g, Dry coconut 100g, Ghee 100g, Methi dana 50g, Gond 50g, Flax seeds 50g, Cardamom 5g, Nutmeg 1",
-    "1. Makhana dry roast karo jab tak crispy ho",
-    "2. Almond, cashew, coconut, flax seeds alag-alag medium flame pe roast karo",
-    "3. Methi dana halka roast karke pees lo (sirf 1-2 tsp use karna)",
-    "4. Gond ko ghee mein puff hone tak roast karo, thanda hone par crush karo",
-    "5. Dates ka beej nikaal ke paste banao",
-    "6. Jaggery ko 2-3 tsp ghee ke saath halka gaadha hone tak pighlao",
-    "7. Sab mix karke laddoo banao",
-    "8. Air tight container mein rakho"
-  ],
+    "Ingredients: Makhana 100g, Dates 250g, Jaggery 200g, Almonds 100g, Cashews 100g, Dry coconut 100g, Ghee 100g, Fenugreek seeds (methi dana) 50g, Edible gum (gond) 50g, Flax seeds 50g, Cardamom 5g, Nutmeg 1",
+    "1. Dry roast the makhana until crispy",
+    "2. Roast the almonds, cashews, dry coconut, and flax seeds separately on medium flame",
+    "3. Lightly roast the fenugreek seeds and grind them (use only 1-2 tsp)",
+    "4. Roast the gond in ghee until it puffs up, then crush it once cooled",
+    "5. Remove the seeds from the dates and blend into a paste",
+    "6. Melt the jaggery with 2-3 tsp of ghee until slightly thick",
+    "7. Mix everything together and shape into laddoos",
+    "8. Store in an airtight container"
+  ]
 };
 
 const fgModal = document.getElementById('fg-modal');
@@ -245,21 +322,37 @@ Object.keys(FG).forEach((name) => {
 
 document.getElementById('fg-open').addEventListener('click', () => {
   fgModal.hidden = false;
+  document.body.style.overflow = 'hidden';
   fgShowMenu();
 });
-document.getElementById('fg-close').addEventListener('click', () => {
+function closeFg() {
   fgModal.hidden = true;
-});
+  document.body.style.overflow = '';
+}
+document.getElementById('fg-close').addEventListener('click', closeFg);
 fgBack.addEventListener('click', fgShowMenu);
 fgModal.addEventListener('click', (e) => {
-  if (e.target === fgModal) fgModal.hidden = true;
+  if (e.target === fgModal) closeFg();
 });
 
-// ---------- Diet Calculator ----------
+// ---------- Diet Calculator Modal ----------
+const calcModal = document.getElementById('calc-modal');
+document.getElementById('calc-open').addEventListener('click', () => {
+  calcModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+});
+function closeCalc() {
+  calcModal.hidden = true;
+  document.body.style.overflow = '';
+}
+document.getElementById('calc-close').addEventListener('click', closeCalc);
+calcModal.addEventListener('click', (e) => {
+  if (e.target === calcModal) closeCalc();
+});
+
 const CALC_IDS = ['height', 'weight', 'target', 'age', 'gender', 'activity'];
 const cEl = (id) => document.getElementById('c-' + id);
 
-// pichli values wapas bharo
 const cSaved = JSON.parse(localStorage.getItem('calc')) || {};
 CALC_IDS.forEach((id) => {
   if (cSaved[id] !== undefined) cEl(id).value = cSaved[id];
@@ -284,7 +377,6 @@ function calcDiet() {
   CALC_IDS.forEach((id) => (vals[id] = cEl(id).value));
   localStorage.setItem('calc', JSON.stringify(vals));
 
-  // Mifflin-St Jeor
   const bmr = 10 * w + 6.25 * h - 5 * age + (gender === 'male' ? 5 : -161);
   const tdee = bmr * act;
 
@@ -303,7 +395,6 @@ function calcDiet() {
   const fiber = Math.max(25, Math.round((cal / 1000) * 14));
   const water = (0.035 * w).toFixed(1);
 
-  // time estimate (7700 kcal ~ 1 kg)
   const weekly = ((cal - tdee) * 7) / 7700;
   let timeLine = '';
   if (goal !== 'Maintain' && Math.abs(weekly) > 0.05) {
@@ -331,7 +422,6 @@ function calcDiet() {
 }
 
 document.getElementById('c-go').addEventListener('click', calcDiet);
-
 document.getElementById('c-reset').addEventListener('click', () => {
   ['height', 'weight', 'target', 'age'].forEach((id) => (cEl(id).value = ''));
   cEl('gender').value = 'male';
@@ -342,12 +432,9 @@ document.getElementById('c-reset').addEventListener('click', () => {
   out.innerHTML = '';
 });
 
-// ---------- MLL Overlay ----------
+// ---------- MLL & Gym Overlays ----------
 const mllOverlay = document.getElementById('mll-overlay');
 const mllFrame = document.getElementById('mll-frame');
-const mllOpenBtn = document.getElementById('mll-open');
-const mllCloseBtn = document.getElementById('mll-close');
-
 function openMll() {
   if (!mllFrame.getAttribute('src')) {
     mllFrame.setAttribute('src', mllFrame.dataset.src);
@@ -355,22 +442,15 @@ function openMll() {
   mllOverlay.hidden = false;
   document.body.style.overflow = 'hidden';
 }
-
 function closeMll() {
   mllOverlay.hidden = true;
   document.body.style.overflow = '';
 }
+document.getElementById('mll-open').addEventListener('click', openMll);
+document.getElementById('mll-close').addEventListener('click', closeMll);
 
-mllOpenBtn.addEventListener('click', openMll);
-mllCloseBtn.addEventListener('click', closeMll);
-
-// ---------- Gym Tracker Overlay ----------
 const gymOverlay = document.getElementById('gym-overlay');
 const gymFrame = document.getElementById('gym-frame');
-const gymOpenBtn = document.getElementById('gym-open');
-const gymCloseBtn = document.getElementById('gym-close');
-const gymLaunchBtns = document.querySelectorAll('.gym-launch-btn');
-
 function openGym() {
   if (!gymFrame.getAttribute('src')) {
     gymFrame.setAttribute('src', gymFrame.dataset.src);
@@ -378,19 +458,18 @@ function openGym() {
   gymOverlay.hidden = false;
   document.body.style.overflow = 'hidden';
 }
-
 function closeGym() {
   gymOverlay.hidden = true;
   document.body.style.overflow = '';
 }
-
-gymOpenBtn.addEventListener('click', openGym);
-gymCloseBtn.addEventListener('click', closeGym);
-gymLaunchBtns.forEach((btn) => btn.addEventListener('click', openGym));
+document.getElementById('gym-open').addEventListener('click', openGym);
+document.getElementById('gym-close').addEventListener('click', closeGym);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!gymOverlay.hidden) closeGym();
     if (!mllOverlay.hidden) closeMll();
+    if (!calcModal.hidden) closeCalc();
+    if (!fgModal.hidden) closeFg();
   }
 });
